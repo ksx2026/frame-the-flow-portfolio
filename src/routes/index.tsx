@@ -46,8 +46,8 @@ function Index() {
     "--fade-ms": `${intro.fadeOutMs}ms`,
     "--fade-scale": intro.fadeScale,
     "--loop-s": `${gallery.secondsPerLoop}s`,
-    "--cover-w": gallery.coverWidth,
-    "--cover-aspect": gallery.coverAspect,
+    "--cover-h": gallery.coverHeight,
+    "--title-w": intro.titleWidth,
     "--gap": gallery.gap,
     "--row-y": gallery.verticalPosition,
     "--gallery-fade-ms": `${gallery.fadeInMs}ms`,
@@ -79,6 +79,7 @@ function Index() {
       {phase === "intro" && (
         <h1
           className="intro-title"
+          aria-label={settings.name}
           onAnimationEnd={(e) => {
             if (e.animationName === "intro-fade") {
               introPlayed = true;
@@ -86,7 +87,7 @@ function Index() {
             }
           }}
         >
-          {settings.name}
+          <img src={settings.titleImage} alt="" draggable={false} />
         </h1>
       )}
 
