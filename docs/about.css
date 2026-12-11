@@ -1,0 +1,35 @@
+/* Additive About Me styles. Existing project and homepage styles remain untouched. */
+.home-about-link {display:none;position:fixed;top:clamp(24px,5vh,54px);right:clamp(20px,5vw,72px);z-index:12;color:#4038f2;color:var(--project-blue,#4038f2);font-family:"Intel One Mono",monospace;font-size:clamp(12px,1.4vw,16px);font-weight:500;text-decoration:none;transition:transform .2s ease;}
+body:has(.portfolio .top-title):not(:has(.expand-backdrop)) .home-about-link{display:block;animation:about-fade .8s both;}
+.home-about-link:hover{transform:translateY(-3px);text-decoration:underline;text-underline-offset:5px;}
+.about-body{background:white;color:#141414;}
+.about-page{overflow-x:clip;}
+.about-wrap{width:min(100% - 80px,1120px);margin:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,90px);align-items:start;padding:clamp(60px,8vw,120px) 0 120px;}
+.about-portrait{margin:0;min-width:0;}
+.about-portrait img{width:100%;height:auto;display:block;border:0;}
+.about-photo-placeholder{aspect-ratio:4/5;background:#f5f5f5;display:grid;place-items:center;font-size:12px;color:#666;}
+.about-photo-placeholder[hidden],.about-portrait img[hidden]{display:none!important;}
+.about-copy{font-size:clamp(13px,1.3vw,16px);line-height:1.85;min-width:0;}
+.about-label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;margin:0 0 22px;}
+.about-square{width:12px;height:12px;flex:0 0 12px;background:#4038f2;background:var(--project-blue,#4038f2);}
+.about-edu-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;margin:0 0 20px;align-items:start;}
+.about-edu-row strong{font-weight:500;}.about-year{white-space:nowrap;}
+.about-bio{margin-top:clamp(76px,9vw,138px);}
+.about-bio h1{font-size:clamp(30px,4.3vw,48px);line-height:1.15;font-weight:500;letter-spacing:-.04em;margin:0 0 25px;}
+.about-statement-label{margin-top:48px;}
+.about-bio blockquote{margin:0 0 28px;padding:0;}
+.about-bio p+p{margin-top:1.4em;}
+.about-contact{margin-top:clamp(64px,8vw,105px);}
+.about-contact a,.about-contact p{display:block;margin:8px 0;overflow-wrap:anywhere;}
+[data-about-reveal].about-ready{opacity:0;transform:translateY(18px);}
+[data-about-reveal="left"].about-ready{transform:translateX(-42px);}
+[data-about-reveal="right"].about-ready{transform:translateX(42px);}
+[data-about-reveal].about-ready.about-visible{animation:about-wiggle .8s cubic-bezier(.2,.7,.2,1) both;}
+[data-about-reveal="left"].about-ready.about-visible{animation-name:about-left;}
+[data-about-reveal="right"].about-ready.about-visible{animation-name:about-right;}
+@keyframes about-fade{from{opacity:0}to{opacity:1}}
+@keyframes about-left{from{opacity:0;transform:translateX(-42px)}80%{opacity:1;transform:translateX(3px) rotate(.3deg)}to{opacity:1;transform:none}}
+@keyframes about-right{from{opacity:0;transform:translateX(42px)}80%{opacity:1;transform:translateX(-3px) rotate(-.3deg)}to{opacity:1;transform:none}}
+@keyframes about-wiggle{from{opacity:0;transform:translateY(18px)}65%{opacity:1;transform:rotate(-.45deg)}80%{opacity:1;transform:rotate(.3deg)}to{opacity:1;transform:none}}
+@media(max-width:700px){.about-wrap{width:calc(100% - 40px);grid-template-columns:1fr;gap:42px;padding-top:42px;padding-bottom:75px;}.about-portrait{width:min(100%,410px);margin:0 auto;}.about-bio{margin-top:66px;}.about-edu-row{grid-template-columns:94px minmax(0,1fr);gap:10px;}.about-page .pd-counter{font-size:10px;}.home-about-link{top:18px;right:15px;font-size:12px;}}
+@media(prefers-reduced-motion:reduce){.home-about-link{animation:none!important;transition:none;}.home-about-link:hover{transform:none;}[data-about-reveal].about-ready{opacity:1;transform:none;animation:none!important;}}
