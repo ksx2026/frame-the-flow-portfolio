@@ -221,14 +221,10 @@
   transition: opacity calc(var(--open-ms) * 0.6) ease-out; padding: 16px 6px 0;
   font-family: "Intel One Mono", ui-monospace, monospace; text-align: left;
 }
-.expand-frame.is-small .expand-text, .expand-frame.is-small .expand-close { opacity: 0; }
+.expand-frame.is-small .expand-text { opacity: 0; }
 .expand-text h2 { margin: 0; font-size: 1.35rem; font-weight: 500; line-height: 1.35; }
 .expand-text p { margin: 10px 0 16px; color: #555; font-size: 0.9rem; font-weight: 400; line-height: 1.6; }
 .expand-text a { color: #111; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-.expand-close {
-  position: absolute; top: 22px; right: 22px; z-index: 2; width: 36px; height: 36px; border-radius: 999px; border: 0;
-  background: #fff; color: #111; font-size: 20px; line-height: 1; cursor: pointer; transition: opacity 200ms;
-}
 
 .cover-label {
   position: absolute; left: var(--label-offset); bottom: calc(100% + var(--label-offset));

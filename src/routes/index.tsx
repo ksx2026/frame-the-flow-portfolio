@@ -216,9 +216,6 @@ function Index() {
             onClick={(e) => e.stopPropagation()}
           >
             <img src={open.project.cover} alt={open.project.title} />
-            <button type="button" className="expand-close" aria-label="Close" onClick={close}>
-              ×
-            </button>
             <div className="expand-text">
               <h2>{open.project.title}</h2>
               <p>{open.project.description}</p>
