@@ -13,7 +13,7 @@ export const settings = {
   titleImage: titleImage.url,
   videos: { desktop: desktopVideo.url, mobile: mobileVideo.url, mobileMaxWidth: 768 },
   intro: {
-    titleWidth: "clamp(215px, 40vw, 520px)", // title image width; height follows its own aspect ratio
+    titleWidth: "clamp(300px, 80vw, 1040px)", // title image width; height follows its own aspect ratio
     slideUpMs: 1400, // title rises from below to centre
     holdMs: 700, // title rests in the centre
     fadeOutMs: 1100, // title scales up while fading out
@@ -23,10 +23,18 @@ export const settings = {
   },
   gallery: {
     secondsPerLoop: 40, // higher = slower
-    coverHeight: "clamp(160px, 22vw, 300px)", // width follows each image's own aspect ratio
+    coverSize: "clamp(84px, 11vw, 150px)", // every cover is a square of this size
+    coverRadius: "14px",
+    coverBlurPx: 4, // soft blur on covers until one is opened
     gap: "clamp(16px, 3vw, 40px)",
     verticalPosition: "50%", // distance of the row's centre from the top of the screen
     fadeInMs: 900,
+  },
+  expanded: {
+    frameWidth: "min(88vw, 440px)", // white frame around the opened cover
+    frameRadius: "24px",
+    imageRadius: "16px",
+    openMs: 550, // grow / shrink duration
   },
 };
 

@@ -179,8 +179,37 @@
 }
 @keyframes gallery-in { from { opacity: 0; } }
 .gallery-track { display: flex; width: max-content; animation: gallery-scroll var(--loop-s) linear infinite; }
-.gallery-track:has(.gallery-item:hover) { animation-play-state: paused; }
+.gallery-track:has(.gallery-item:hover), .gallery-track.is-paused { animation-play-state: paused; }
 /* Each item carries its own right margin so both halves are identical and -50% lands exactly on the copy. */
-.gallery-item { flex: none; height: var(--cover-h); margin-right: var(--gap); display: block; }
-.gallery-item img { height: 100%; width: auto; display: block; }
+.gallery-item {
+  flex: none; width: var(--cover-size); height: var(--cover-size); margin-right: var(--gap); display: block;
+  border-radius: var(--cover-radius); overflow: hidden; cursor: pointer; padding: 0; border: 0; background: none;
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: blur(var(--cover-blur)); transform: scale(1.06); transition: opacity 200ms;
+}
+.gallery-item.is-source img { opacity: 0; }
 @keyframes gallery-scroll { to { transform: translateX(-50%); } }
+
+.expand-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; }
+.expand-frame {
+  position: relative; width: var(--frame-w); max-height: calc(100vh - 32px); overflow: auto;
+  background: #fff; color: #111; border-radius: var(--frame-r); padding: 14px 14px 22px;
+  transition: transform var(--open-ms) cubic-bezier(0.22, 1, 0.36, 1), background-color var(--open-ms), border-radius var(--open-ms);
+}
+.expand-frame img {
+  display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--image-r);
+  transition: filter var(--open-ms) ease-out;
+}
+.expand-frame.is-small { background-color: transparent; }
+.expand-frame.is-small img { filter: blur(var(--cover-blur)); }
+.expand-text { transition: opacity calc(var(--open-ms) * 0.6) ease-out; padding: 16px 6px 0; }
+.expand-frame.is-small .expand-text, .expand-frame.is-small .expand-close { opacity: 0; }
+.expand-text h2 { margin: 0; font-size: 1.35rem; font-weight: 500; }
+.expand-text p { margin: 6px 0 16px; color: #555; line-height: 1.5; }
+.expand-text a { color: #111; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.expand-close {
+  position: absolute; top: 22px; right: 22px; width: 36px; height: 36px; border-radius: 999px; border: 0;
+  background: #fff; color: #111; font-size: 20px; line-height: 1; cursor: pointer; transition: opacity 200ms;
+}
