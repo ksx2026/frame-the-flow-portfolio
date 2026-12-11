@@ -37,6 +37,11 @@ export const settings = {
     top: "clamp(20px, 4vh, 48px)",
     fadeInMs: 1000,
   },
+  coverLabel: {
+    square: "", // blue square image URL; empty = plain blue square
+    fontSize: "11px",
+    offset: "8px", // space above the cover and in from its left edge
+  },
   expanded: {
     frameWidth: "min(88vw, 440px)", // white frame around the opened cover
     frameRadius: "24px",

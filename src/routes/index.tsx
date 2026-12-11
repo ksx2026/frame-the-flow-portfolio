@@ -104,6 +104,8 @@ function Index() {
     "--cover-size": gallery.coverSize,
     "--cover-radius": gallery.coverRadius,
     "--cover-edge": gallery.coverEdgeSoftness,
+    "--label-size": settings.coverLabel.fontSize,
+    "--label-offset": settings.coverLabel.offset,
     "--cover-blur": `${gallery.coverBlurPx}px`,
     "--frame-w": expanded.frameWidth,
     "--frame-r": expanded.frameRadius,
@@ -179,7 +181,17 @@ function Index() {
                     aria-label={`Open ${p.title}`}
                     onClick={(e) => !open && setOpen({ project: p, source: e.currentTarget, key, state: "measure" })}
                   >
-                    <img src={p.cover} alt="" draggable={false} />
+                    <span className="cover-label" aria-hidden="true">
+                      {settings.coverLabel.square ? (
+                        <img className="cover-square" src={settings.coverLabel.square} alt="" draggable={false} />
+                      ) : (
+                        <span className="cover-square" />
+                      )}
+                      Project {(i % projects.length) + 1}
+                    </span>
+                    <span className="cover-media">
+                      <img src={p.cover} alt="" draggable={false} />
+                    </span>
                   </button>
                 );
               }),
