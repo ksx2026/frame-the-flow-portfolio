@@ -51,9 +51,35 @@ export const settings = {
 };
 
 export const projects = [
-  { slug: "project-one", title: "Project One", cover: cover1.url, description: "Describe this project." },
-  { slug: "project-two", title: "Project Two", cover: cover2.url, description: "Describe this project." },
-  { slug: "project-three", title: "Project Three", cover: cover3.url, description: "Describe this project." },
-  { slug: "project-four", title: "Project Four", cover: cover4.url, description: "Describe this project." },
-  { slug: "project-five", title: "Project Five", cover: cover5.url, description: "Describe this project." },
+  {
+    slug: "project-one",
+    title: "Until It Feels Right",
+    cover: cover1.url,
+    description: "An interactive installation inspired by my personal experiences of OCD.",
+  },
+  {
+    slug: "project-two",
+    title: "Firing Elixirs at Jade Grotto: An Illustrative Adaptation",
+    cover: cover2.url,
+    description: "An illustrative reinterpretation of a classical Chinese painting.",
+  },
+  {
+    slug: "project-three",
+    title: "The Irreversible Gaze",
+    cover: cover3.url,
+    description: "An interactive installation using TouchDesigner and Leap Motion.",
+  },
+  {
+    slug: "project-four",
+    title: "Who Is She?",
+    cover: cover4.url,
+    description:
+      "An interactive facial recognition website that satirises the hidden biases and discrimination embedded in AI systems.",
+  },
+  {
+    slug: "project-five",
+    title: "Meme World",
+    cover: cover5.url,
+    description: "An interactive website exploring the world of internet memes.",
+  },
 ];

@@ -217,10 +217,13 @@
 }
 .expand-frame.is-small { background-color: transparent; }
 .expand-frame.is-small img { filter: blur(var(--cover-blur)); }
-.expand-text { transition: opacity calc(var(--open-ms) * 0.6) ease-out; padding: 16px 6px 0; }
+.expand-text {
+  transition: opacity calc(var(--open-ms) * 0.6) ease-out; padding: 16px 6px 0;
+  font-family: "Intel One Mono", ui-monospace, monospace; text-align: left;
+}
 .expand-frame.is-small .expand-text, .expand-frame.is-small .expand-close { opacity: 0; }
-.expand-text h2 { margin: 0; font-size: 1.35rem; font-weight: 500; }
-.expand-text p { margin: 6px 0 16px; color: #555; line-height: 1.5; }
+.expand-text h2 { margin: 0; font-size: 1.35rem; font-weight: 500; line-height: 1.35; }
+.expand-text p { margin: 10px 0 16px; color: #555; font-size: 0.9rem; font-weight: 400; line-height: 1.6; }
 .expand-text a { color: #111; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 .expand-close {
   position: absolute; top: 22px; right: 22px; width: 36px; height: 36px; border-radius: 999px; border: 0;
