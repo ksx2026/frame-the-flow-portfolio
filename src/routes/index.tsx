@@ -1,13 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState, type CSSProperties } from "react";
+import { projects, settings } from "../lib/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Alex Morgan — Designer & Developer" },
-      { name: "description", content: "Personal portfolio of Alex Morgan, designer and developer." },
-      { property: "og:title", content: "Alex Morgan — Designer & Developer" },
-      { property: "og:description", content: "Personal portfolio of Alex Morgan, designer and developer." },
+      { title: `${settings.name} — Portfolio` },
+      { name: "description", content: `Selected projects by ${settings.name}.` },
+      { property: "og:title", content: `${settings.name} — Portfolio` },
+      { property: "og:description", content: `Selected projects by ${settings.name}.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -15,46 +16,101 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Module-level: the intro plays only on the first load of the homepage, not when navigating back.
+let introPlayed = false;
+
+type Phase = "intro" | "unblur" | "done";
+
 function Index() {
   const [src, setSrc] = useState<string | null>(null);
+  const [phase, setPhase] = useState<Phase>(introPlayed ? "done" : "intro");
+  const { intro, gallery, videos } = settings;
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 768px)");
-    const pick = () => setSrc(mq.matches ? "/videos/mobile.mp4" : "/videos/desktop.mp4");
+    const mq = window.matchMedia(`(max-width: ${videos.mobileMaxWidth}px)`);
+    const pick = () => setSrc(mq.matches ? videos.mobile : videos.desktop);
     pick();
     mq.addEventListener("change", pick);
     return () => mq.removeEventListener("change", pick);
-  }, []);
+  }, [videos]);
+
+  useEffect(() => {
+    if (phase !== "unblur") return;
+    const t = setTimeout(() => setPhase("done"), intro.unblurMs);
+    return () => clearTimeout(t);
+  }, [phase, intro.unblurMs]);
+
+  const vars = {
+    "--slide-ms": `${intro.slideUpMs}ms`,
+    "--hold-ms": `${intro.holdMs}ms`,
+    "--fade-ms": `${intro.fadeOutMs}ms`,
+    "--fade-scale": intro.fadeScale,
+    "--loop-s": `${gallery.secondsPerLoop}s`,
+    "--cover-w": gallery.coverWidth,
+    "--cover-aspect": gallery.coverAspect,
+    "--gap": gallery.gap,
+    "--row-y": gallery.verticalPosition,
+    "--gallery-fade-ms": `${gallery.fadeInMs}ms`,
+  } as CSSProperties;
+
+  const blurred = phase === "intro";
+  // Repeat enough copies so one half is always wider than the screen; the track moves by exactly one half.
+  const half = [...projects, ...projects];
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+    <main className="portfolio" style={vars}>
       {src && (
         <video
           key={src}
-          className="fixed inset-0 h-full w-full object-cover"
+          className="bg-video"
           src={src}
           autoPlay
           muted
           loop
           playsInline
           aria-hidden="true"
+          style={{
+            filter: `blur(${blurred ? intro.blurPx : 0}px)`,
+            transition: `filter ${intro.unblurMs}ms linear`,
+          }}
         />
       )}
-      <div className="fixed inset-0 bg-background/40" />
-      <div className="relative z-10 flex min-h-screen flex-col justify-between p-8 sm:p-12">
-        <header className="text-sm tracking-widest uppercase">Alex Morgan</header>
-        <section>
-          <h1 className="text-4xl font-light sm:text-6xl">Designer &amp; Developer</h1>
-          <p className="mt-4 max-w-md text-muted-foreground">
-            I build simple, thoughtful digital experiences.
-          </p>
-        </section>
-        <footer className="flex gap-6 text-sm">
-          <a href="mailto:hello@example.com" className="hover:underline">Email</a>
-          <a href="https://github.com" className="hover:underline">GitHub</a>
-          <a href="https://linkedin.com" className="hover:underline">LinkedIn</a>
-        </footer>
-      </div>
+
+      {phase === "intro" && (
+        <h1
+          className="intro-title"
+          onAnimationEnd={(e) => {
+            if (e.animationName === "intro-fade") {
+              introPlayed = true;
+              setPhase("unblur");
+            }
+          }}
+        >
+          {settings.name}
+        </h1>
+      )}
+
+      {phase === "done" && (
+        <nav className="gallery" aria-label="Projects">
+          <h1 className="sr-only">{settings.name}</h1>
+          <div className="gallery-track">
+            {[0, 1].map((copy) =>
+              half.map((p, i) => (
+                <Link
+                  key={`${copy}-${i}`}
+                  to="/projects/$slug"
+                  params={{ slug: p.slug }}
+                  className="gallery-item"
+                  aria-hidden={copy === 1 || i >= projects.length ? true : undefined}
+                  tabIndex={copy === 1 || i >= projects.length ? -1 : undefined}
+                >
+                  <img src={p.cover} alt={p.title} draggable={false} />
+                </Link>
+              )),
+            )}
+          </div>
+        </nav>
+      )}
     </main>
   );
 }
