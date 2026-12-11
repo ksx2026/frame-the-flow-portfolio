@@ -73,6 +73,7 @@
 }
 
 :root {
+  --project-blue: oklch(0.535 0.247 266.7);
   --radius: 0.625rem;
   --background: oklch(0.12 0 0);
   --foreground: oklch(0.97 0 0);
@@ -187,10 +188,11 @@
 }
 .cover-media img {
   width: 100%; height: 100%; object-fit: cover; display: block;
-  filter: blur(var(--cover-blur)); transform: scale(1.06); transition: opacity 200ms;
+  filter: blur(var(--cover-blur)); transform: scale(1.06); transition: opacity 200ms, filter 300ms ease-out;
 }
 .gallery-item { position: relative; overflow: visible; border-radius: 0; }
 .cover-media {
+  transition: transform 320ms ease-out;
   display: block; width: 100%; height: 100%; overflow: hidden; border-radius: var(--cover-radius);
   --edge: linear-gradient(to right, rgb(0 0 0 / 0.35), #000 var(--cover-edge), #000 calc(100% - var(--cover-edge)), rgb(0 0 0 / 0.35));
   mask-image: var(--edge), linear-gradient(to bottom, rgb(0 0 0 / 0.35), #000 var(--cover-edge), #000 calc(100% - var(--cover-edge)), rgb(0 0 0 / 0.35));
@@ -232,5 +234,36 @@
   font-family: "Intel One Mono", ui-monospace, monospace; font-size: var(--label-size);
   letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; color: #fff;
 }
-.cover-square { display: block; width: 1em; height: 1em; flex: none; background: #2f5bff; object-fit: contain; }
+.cover-square { display: block; width: 1em; height: 1em; flex: none; background: var(--project-blue); object-fit: contain; }
 img.cover-square { background: none; }
+
+/* These transforms live on the artwork, never on the linear gallery track. */
+.gallery-item.is-shy .cover-media { transform: scale(var(--shy-scale)); animation: shy-wiggle 650ms ease-out; }
+.gallery-item.is-shy .cover-media img { filter: blur(var(--shy-blur)); }
+.gallery-item.is-shy .cover-square,
+.gallery-item.is-label-playful .cover-square,
+.gallery-item:focus-visible .cover-square { animation: label-jelly 650ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover .cover-square { animation: label-jelly 650ms ease-out; }
+}
+@keyframes shy-wiggle {
+  0% { transform: scale(1) rotate(0); }
+  25% { transform: scale(var(--shy-scale)) rotate(-1.8deg); }
+  55% { transform: scale(var(--shy-scale)) rotate(1.2deg); }
+  80% { transform: scale(var(--shy-scale)) rotate(-0.5deg); }
+  100% { transform: scale(var(--shy-scale)) rotate(0); }
+}
+@keyframes label-jelly {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  20% { transform: translateY(1px) rotate(-12deg) scale(1.14, 0.86); }
+  45% { transform: translateY(-4px) rotate(18deg) scale(0.9, 1.1); }
+  70% { transform: translateY(1px) rotate(-6deg) scale(1.06, 0.94); }
+}
+.cursor-particles { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.cursor-square { position: absolute; background: var(--project-blue); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cursor-particles { display: none; }
+  .gallery-item .cover-media, .gallery-item .cover-square { animation: none !important; transition: none; }
+  .gallery-item.is-shy .cover-media { transform: none; }
+  .gallery-item.is-shy .cover-media img { filter: blur(var(--cover-blur)); }
+}

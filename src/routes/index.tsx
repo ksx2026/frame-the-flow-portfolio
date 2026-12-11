@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { projects, settings } from "../lib/portfolio";
+import { Button } from "@/components/ui/button";
+import { usePortfolioInteractions } from "@/components/use-portfolio-interactions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,6 +32,8 @@ function Index() {
   const [open, setOpen] = useState<Open | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [flip, setFlip] = useState<CSSProperties | null>(null);
+  const rootRef = useRef<HTMLElement>(null);
+  const { particles, burst } = usePortfolioInteractions(rootRef, Boolean(open));
 
   // Transform that places the frame's image exactly over the clicked cover.
   const coverTransform = (source: HTMLElement): CSSProperties | null => {
@@ -107,6 +111,8 @@ function Index() {
     "--label-size": settings.coverLabel.fontSize,
     "--label-offset": settings.coverLabel.offset,
     "--cover-blur": `${gallery.coverBlurPx}px`,
+    "--shy-blur": `${settings.interactions.shyBlurPx}px`,
+    "--shy-scale": settings.interactions.shyScale,
     "--frame-w": expanded.frameWidth,
     "--frame-r": expanded.frameRadius,
     "--image-r": expanded.imageRadius,
@@ -126,7 +132,8 @@ function Index() {
   const half = [...projects, ...projects];
 
   return (
-    <main className="portfolio" style={vars}>
+    <main ref={rootRef} className="portfolio" style={vars}>
+      <div ref={particles} className="cursor-particles" aria-hidden="true" />
       {src && (
         <video
           key={src}
@@ -172,14 +179,20 @@ function Index() {
                 const key = `${copy}-${i}`;
                 const hidden = copy === 1 || i >= projects.length;
                 return (
-                  <button
+                  <Button
+                    variant="artwork"
                     key={key}
                     type="button"
                     className={`gallery-item${i % projects.length === projects.length - 1 ? " is-loop-end" : ""}${open?.key === key ? " is-source" : ""}`}
                     aria-hidden={hidden ? true : undefined}
                     tabIndex={hidden ? -1 : undefined}
                     aria-label={`Open ${p.title}`}
-                    onClick={(e) => !open && setOpen({ project: p, source: e.currentTarget, key, state: "measure" })}
+                    onClick={(e) => {
+                      if (open) return;
+                      const bounds = e.currentTarget.getBoundingClientRect();
+                      burst(e.detail === 0 ? bounds.left + bounds.width / 2 : e.clientX, e.detail === 0 ? bounds.top + bounds.height / 2 : e.clientY);
+                      setOpen({ project: p, source: e.currentTarget, key, state: "measure" });
+                    }}
                   >
                     <span className="cover-label" aria-hidden="true">
                       {settings.coverLabel.square ? (
@@ -192,7 +205,7 @@ function Index() {
                     <span className="cover-media">
                       <img src={p.cover} alt="" draggable={false} />
                     </span>
-                  </button>
+                  </Button>
                 );
               }),
             )}

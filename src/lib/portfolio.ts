@@ -42,6 +42,16 @@ export const settings = {
     fontSize: "11px",
     offset: "8px", // space above the cover and in from its left edge
   },
+  interactions: {
+    proximityPx: 48,
+    shyBlurPx: 2.5,
+    shyScale: 1.045,
+    trailIntervalMs: 45,
+    trailDurationMs: 650,
+    burstDurationMs: 550,
+    maxParticles: 36,
+    idleLabelIntervalMs: 4200,
+  },
   expanded: {
     frameWidth: "min(88vw, 440px)", // white frame around the opened cover
     frameRadius: "24px",

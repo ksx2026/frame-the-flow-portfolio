@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Homepage animation timings, sizes and project list live in src/lib/portfolio.ts; CSS reads them as custom properties (why: user wants them easy to adjust in one place).
+- Keep homepage particles and proximity handling in the client-side interaction hook, with capped ephemeral particles and artwork-only transforms; this avoids rerendering or changing the video and linear gallery track.
