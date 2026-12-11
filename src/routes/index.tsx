@@ -26,7 +26,7 @@ type Open = { project: Project; source: HTMLElement; key: string; state: "measur
 function Index() {
   const [src, setSrc] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>(introPlayed ? "done" : "intro");
-  const { intro, gallery, videos, expanded } = settings;
+  const { intro, gallery, videos, expanded, topTitle } = settings;
   const [open, setOpen] = useState<Open | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [flip, setFlip] = useState<CSSProperties | null>(null);
@@ -110,6 +110,10 @@ function Index() {
     "--open-ms": `${expanded.openMs}ms`,
     "--title-w": intro.titleWidth,
     "--gap": gallery.gap,
+    "--loop-gap": gallery.loopGap,
+    "--top-title-w": topTitle.width,
+    "--top-title-y": topTitle.top,
+    "--top-title-ms": `${topTitle.fadeInMs}ms`,
     "--row-y": gallery.verticalPosition,
     "--gallery-fade-ms": `${gallery.fadeInMs}ms`,
   } as CSSProperties;
@@ -152,6 +156,10 @@ function Index() {
         </h1>
       )}
 
+      {phase !== "intro" && (
+        <img className="top-title" src={settings.titleImage} alt="" aria-hidden="true" draggable={false} />
+      )}
+
       {phase === "done" && (
         <nav className="gallery" aria-label="Projects">
           <h1 className="sr-only">{settings.name}</h1>
@@ -164,7 +172,7 @@ function Index() {
                   <button
                     key={key}
                     type="button"
-                    className={`gallery-item${open?.key === key ? " is-source" : ""}`}
+                    className={`gallery-item${i % projects.length === projects.length - 1 ? " is-loop-end" : ""}${open?.key === key ? " is-source" : ""}`}
                     aria-hidden={hidden ? true : undefined}
                     tabIndex={hidden ? -1 : undefined}
                     aria-label={`Open ${p.title}`}

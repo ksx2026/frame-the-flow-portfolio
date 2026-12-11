@@ -26,9 +26,15 @@ export const settings = {
     coverSize: "clamp(84px, 11vw, 150px)", // every cover is a square of this size
     coverRadius: "14px",
     coverBlurPx: 4, // soft blur on covers until one is opened
-    gap: "clamp(16px, 3vw, 40px)",
+    gap: "clamp(40px, 7vw, 110px)", // space between covers
+    loopGap: "calc(clamp(40px, 7vw, 110px) * 3)", // space after the last cover, before the loop starts again
     verticalPosition: "50%", // distance of the row's centre from the top of the screen
     fadeInMs: 900,
+  },
+  topTitle: {
+    width: "clamp(140px, 22vw, 300px)", // small title shown at the top after the intro
+    top: "clamp(20px, 4vh, 48px)",
+    fadeInMs: 1000,
   },
   expanded: {
     frameWidth: "min(88vw, 440px)", // white frame around the opened cover

@@ -189,6 +189,12 @@
   width: 100%; height: 100%; object-fit: cover; display: block;
   filter: blur(var(--cover-blur)); transform: scale(1.06); transition: opacity 200ms;
 }
+.gallery-item.is-loop-end { margin-right: var(--loop-gap); }
+.top-title {
+  position: fixed; left: 50%; top: var(--top-title-y); transform: translateX(-50%); z-index: 6;
+  width: var(--top-title-w); height: auto; pointer-events: none;
+  animation: gallery-in var(--top-title-ms) ease-out both;
+}
 .gallery-item.is-source img { opacity: 0; }
 @keyframes gallery-scroll { to { transform: translateX(-50%); } }
 
