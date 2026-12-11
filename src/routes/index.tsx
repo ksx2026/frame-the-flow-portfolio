@@ -103,6 +103,7 @@ function Index() {
     "--loop-s": `${gallery.secondsPerLoop}s`,
     "--cover-size": gallery.coverSize,
     "--cover-radius": gallery.coverRadius,
+    "--cover-edge": gallery.coverEdgeSoftness,
     "--cover-blur": `${gallery.coverBlurPx}px`,
     "--frame-w": expanded.frameWidth,
     "--frame-r": expanded.frameRadius,

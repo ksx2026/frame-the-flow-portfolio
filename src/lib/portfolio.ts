@@ -26,8 +26,9 @@ export const settings = {
     coverSize: "clamp(84px, 11vw, 150px)", // every cover is a square of this size
     coverRadius: "14px",
     coverBlurPx: 4, // soft blur on covers until one is opened
-    gap: "clamp(40px, 7vw, 110px)", // space between covers
-    loopGap: "calc(clamp(40px, 7vw, 110px) * 3)", // space after the last cover, before the loop starts again
+    coverEdgeSoftness: "14%", // how far the soft edge reaches into each cover
+    gap: "clamp(70px, 11vw, 170px)", // space between covers
+    loopGap: "calc(clamp(70px, 11vw, 170px) * 4)", // space after the last cover, before the loop starts again
     verticalPosition: "50%", // distance of the row's centre from the top of the screen
     fadeInMs: 900,
   },

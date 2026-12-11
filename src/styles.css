@@ -189,6 +189,11 @@
   width: 100%; height: 100%; object-fit: cover; display: block;
   filter: blur(var(--cover-blur)); transform: scale(1.06); transition: opacity 200ms;
 }
+.gallery-item {
+  --edge: linear-gradient(to right, rgb(0 0 0 / 0.35), #000 var(--cover-edge), #000 calc(100% - var(--cover-edge)), rgb(0 0 0 / 0.35));
+  mask-image: var(--edge), linear-gradient(to bottom, rgb(0 0 0 / 0.35), #000 var(--cover-edge), #000 calc(100% - var(--cover-edge)), rgb(0 0 0 / 0.35));
+  mask-composite: intersect;
+}
 .gallery-item.is-loop-end { margin-right: var(--loop-gap); }
 .top-title {
   position: fixed; left: 50%; top: var(--top-title-y); transform: translateX(-50%); z-index: 6;
